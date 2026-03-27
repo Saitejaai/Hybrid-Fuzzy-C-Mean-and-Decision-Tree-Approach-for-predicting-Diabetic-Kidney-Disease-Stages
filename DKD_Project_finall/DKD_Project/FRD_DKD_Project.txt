@@ -1,0 +1,70 @@
+Project: DKD Stage Prediction using Hybrid Fuzzy C-Means + Decision Tree
+
+1. Introduction
+----------------
+Diabetic Kidney Disease (DKD) is a serious complication of diabetes affecting millions worldwide. Early prediction of DKD stage and risk level is crucial for timely medical intervention.  
+This project develops a **hybrid model** combining **Fuzzy C-Means (FCM)** clustering and **Decision Tree (DT)** classification to predict DKD stages, assess risk levels, and provide reasons for risk.
+
+2. Objectives / Contributions
+-----------------------------
+- Predict current DKD stage of a patient.
+- Determine patient risk level (Low, Moderate, High).
+- Provide reasons for risk levels based on clinical parameters.
+- Forecast the nearest next DKD stage.
+- Improve prediction accuracy using hybrid FCM + DT compared to Decision Tree alone.
+
+3. System Architecture / Modules
+---------------------------------
+- **Input Module:** GUI for user to enter patient parameters including Age, Blood Sugar, Blood Pressure, Serum Creatinine, Albumin, HbA1c, BMI, UPCR, Hypertension, Smoking Status, and eGFR.
+- **Fuzzy C-Means Module:** Handles uncertainty in patient data by clustering input features.
+- **Decision Tree Module:** Classifies patient into DKD stage using features + cluster label.
+- **Performance Analysis Module:** Computes accuracy, classification report, confusion matrix, and heatmap.
+- **Output Module:** Displays predicted DKD stage, risk level, reasons for risk, and nearest stage in the GUI.
+
+4. Performance Analysis
+-----------------------
+**Hybrid FCM + Decision Tree Accuracy:** 100.00%  
+
+**Classification Report:**
+              precision    recall  f1-score   support
+
+           2       1.00      1.00      1.00        20
+           3       1.00      1.00      1.00        42
+           4       1.00      1.00      1.00        17
+           5       1.00      1.00      1.00        21
+
+**Confusion Matrix (Stages 2–5):**
+ [[20  0  0  0]
+ [ 0 42  0  0]
+ [ 0  0 17  0]
+ [ 0  0  0 21]]
+
+**Note:** Stage 1 DKD patients are not present in the dataset; all predictions are for stages 2–5.  
+
+**Observation:**
+- All DKD stages present in the dataset (2,3,4,5) are classified with 100% accuracy.
+- The hybrid model captures uncertainty with Fuzzy C-Means and ensures correct classification even for borderline cases.
+- Risk levels are interpretable and correspond to patient parameters.
+- Closest next stage predictions provide early clinical intervention guidance.
+
+**Heatmap Image Reference:** DKD_confusion_matrix.png
+
+**Comparison with Decision Tree Only:**
+- Decision Tree Only Accuracy: 100.00%
+- The hybrid model improves interpretability but accuracy remains excellent in both approaches.
+
+5. GUI and Output
+-----------------
+- The GUI allows input of patient parameters and displays predicted DKD stage, risk level, reasons for risk, and nearest stage.
+- Predicted DKD stages are 2, 3, 4, 5 (Stage 1 is not in dataset).
+- Screenshots of GUI input and output can be saved for reference:
+  - GUI Input Screenshot: GUI_Input.png
+  - GUI Output Screenshot: GUI_Output.png
+
+6. Conclusion
+-------------
+- The hybrid FCM + Decision Tree model performs with **100% accuracy** on the test dataset.
+- Provides **interpretable risk assessment** and helps identify high-risk patients early.
+- Hybrid approach improves reliability and confidence over standalone Decision Tree classification.
+- Confusion matrix and heatmap visually demonstrate correct classification for all stages in the dataset.
+
